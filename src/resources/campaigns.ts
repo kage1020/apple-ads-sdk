@@ -15,7 +15,6 @@ export class CampaignsResource {
    * Get all campaigns for an organization
    */
   async list(selector?: Selector): Promise<PagedResponse<Campaign>> {
-    const orgId = this.client.getOrgId();
     const url = `/campaigns`;
 
     if (selector) {

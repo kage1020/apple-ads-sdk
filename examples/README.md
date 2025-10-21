@@ -13,10 +13,13 @@ export APPLE_ADS_KEY_ID="YOUR_KEY_ID"
 export APPLE_ADS_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----
 YOUR_PRIVATE_KEY_CONTENT
 -----END PRIVATE KEY-----"
-export APPLE_ADS_ORG_ID="YOUR_ORG_ID"
+# APPLE_ADS_ORG_ID is optional - SDK will auto-detect from your account
+# export APPLE_ADS_ORG_ID="YOUR_ORG_ID"
 ```
 
 Alternatively, you can create a `.env` file in the project root (make sure it's in `.gitignore`).
+
+**Note:** The `orgId` is now optional. If not provided, the SDK will automatically fetch it from your account using the `/acls` endpoint.
 
 ## Running Examples
 

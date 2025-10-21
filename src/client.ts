@@ -1,6 +1,6 @@
 import axios, { AxiosInstance, AxiosRequestConfig } from 'axios';
 import { OAuth2Manager } from './auth/oauth';
-import { AppleAdsConfig } from './types';
+import { AppleAdsConfig, ACLsResponse } from './types';
 
 /**
  * Base HTTP Client for Apple Search Ads API
@@ -10,6 +10,7 @@ export class AppleAdsClient {
   private oauth: OAuth2Manager;
   private httpClient: AxiosInstance;
   private readonly baseURL = 'https://api.searchads.apple.com/api/v5';
+  private cachedOrgId?: string;
 
   constructor(config: AppleAdsConfig) {
     this.config = config;
@@ -50,13 +51,44 @@ export class AppleAdsClient {
   }
 
   /**
-   * Get organization ID (use configured or default)
+   * Fetch organization ID from ACLs endpoint
    */
-  getOrgId(): string {
-    if (!this.config.orgId) {
-      throw new Error('Organization ID is required. Please provide orgId in config.');
+  private async fetchOrgId(): Promise<string> {
+    try {
+      const response = await this.get<ACLsResponse>('/acls');
+
+      if (!response.data || response.data.length === 0) {
+        throw new Error('No organizations found in ACLs response');
+      }
+
+      // Use the first organization by default
+      const orgId = response.data[0].orgId.toString();
+      this.cachedOrgId = orgId;
+
+      return orgId;
+    } catch (error) {
+      throw new Error(
+        `Failed to fetch organization ID: ${error instanceof Error ? error.message : 'Unknown error'}`
+      );
     }
-    return this.config.orgId;
+  }
+
+  /**
+   * Get organization ID (use configured, cached, or fetch from API)
+   */
+  async getOrgId(): Promise<string> {
+    // If orgId is provided in config, use it
+    if (this.config.orgId) {
+      return this.config.orgId;
+    }
+
+    // If already cached, return cached value
+    if (this.cachedOrgId) {
+      return this.cachedOrgId;
+    }
+
+    // Otherwise, fetch from API
+    return await this.fetchOrgId();
   }
 
   /**

@@ -336,3 +336,16 @@ export interface ApiError {
     }>;
   };
 }
+
+export interface ACL {
+  orgId: number;
+  orgName: string;
+  currency: string;
+  paymentModel: PaymentModel;
+  roleNames: string[];
+  timeZone: string;
+}
+
+export interface ACLsResponse {
+  data: ACL[];
+}

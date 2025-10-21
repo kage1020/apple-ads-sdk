@@ -6,6 +6,7 @@ A comprehensive Node.js SDK for the Apple Search Ads API, providing easy access 
 
 - Full TypeScript support with comprehensive type definitions
 - OAuth 2.0 authentication with automatic token management
+- Automatic organization ID detection (no manual configuration needed)
 - Campaign management (create, read, update, delete)
 - Ad Group management
 - Keyword and Negative Keyword management
@@ -39,7 +40,7 @@ const sdk = new AppleAdsSDK({
   teamId: 'YOUR_TEAM_ID',
   keyId: 'YOUR_KEY_ID',
   privateKey: 'YOUR_PRIVATE_KEY', // PEM format
-  orgId: 'YOUR_ORG_ID',
+  // orgId is optional - SDK will auto-detect from your account
 });
 
 // List all campaigns
@@ -72,11 +73,25 @@ const sdk = new AppleAdsSDK({
   privateKey: `-----BEGIN PRIVATE KEY-----
 YOUR_PRIVATE_KEY_CONTENT
 -----END PRIVATE KEY-----`,
-  orgId: 'YOUR_ORG_ID',
+  // orgId is optional - if not provided, SDK will auto-detect from your account
 });
 ```
 
-The SDK automatically handles token generation and renewal.
+The SDK automatically handles:
+- Token generation and renewal
+- Organization ID detection (fetched from `/acls` endpoint on first API call)
+
+If you have multiple organizations, you can specify which one to use:
+
+```typescript
+const sdk = new AppleAdsSDK({
+  clientId: 'SEARCHADS.xxx',
+  teamId: 'YOUR_TEAM_ID',
+  keyId: 'YOUR_KEY_ID',
+  privateKey: 'YOUR_PRIVATE_KEY',
+  orgId: '123456789', // Optional: specify organization ID
+});
+```
 
 ## API Reference
 

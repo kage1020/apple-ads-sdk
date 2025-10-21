@@ -6,7 +6,8 @@ const sdk = new AppleAdsSDK({
   teamId: process.env.APPLE_ADS_TEAM_ID!,
   keyId: process.env.APPLE_ADS_KEY_ID!,
   privateKey: process.env.APPLE_ADS_PRIVATE_KEY!,
-  orgId: process.env.APPLE_ADS_ORG_ID!,
+  // orgId is optional - SDK will auto-detect from your account
+  // orgId: process.env.APPLE_ADS_ORG_ID,
 });
 
 async function basicExample() {
