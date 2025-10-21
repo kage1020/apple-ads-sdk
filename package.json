@@ -1,0 +1,32 @@
+{
+  "name": "apple-ads-sdk",
+  "version": "1.0.0",
+  "description": "Node.js SDK for Apple Search Ads API",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "apple",
+    "search-ads",
+    "advertising",
+    "api",
+    "sdk",
+    "apple-ads"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
